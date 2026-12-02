@@ -1,5 +1,8 @@
+
 "use client";
+
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { site } from "@/data/site";
 
@@ -17,7 +20,9 @@ export default function Navbar() {
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
+
     window.addEventListener("scroll", onScroll);
+
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
@@ -27,27 +32,54 @@ export default function Navbar() {
       animate={{ y: 0 }}
       transition={{ duration: 0.5 }}
       className={`fixed inset-x-0 top-0 z-50 transition-colors ${
-        scrolled || open ? "bg-ink/95 shadow-lg backdrop-blur" : "bg-transparent"
+        scrolled || open
+          ? "bg-ink/95 shadow-lg backdrop-blur"
+          : "bg-transparent"
       }`}
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-        <a href="#" className="font-display text-xl font-bold text-gold">
-          {site.name}
-        </a>
+
+        {/* Website Logo */}
+        <a href="#" className="flex items-center gap-3">
+  <Image
+    src="/logo.png"
+    alt="Padmashree Arts"
+    width={128}
+    height={128}
+    priority
+    className="h-14 w-14 object-contain"
+  />
+  <span className="font-display text-xl font-bold text-gold">
+    Padmashree Arts
+  </span>
+</a>
+
+        {/* Desktop Navigation */}
         <ul className="hidden items-center gap-8 md:flex">
           {links.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="font-medium text-cream transition-colors hover:text-gold">
+              <a
+                href={l.href}
+                className="font-medium text-cream transition-colors hover:text-gold"
+              >
                 {l.label}
               </a>
             </li>
           ))}
+
           <li>
-            <a href={site.dm} target="_blank" rel="noreferrer" className="btn bg-maroon text-cream hover:scale-105">
+            <a
+              href={site.dm}
+              target="_blank"
+              rel="noreferrer"
+              className="btn bg-maroon text-cream hover:scale-105"
+            >
               DM to Order
             </a>
           </li>
         </ul>
+
+        {/* Mobile Menu Button */}
         <button
           aria-label="Toggle menu"
           aria-expanded={open}
@@ -60,13 +92,19 @@ export default function Navbar() {
               className="block h-0.5 w-6 bg-cream"
               animate={
                 open
-                  ? i === 0 ? { rotate: 45, y: 8 } : i === 1 ? { opacity: 0 } : { rotate: -45, y: -8 }
+                  ? i === 0
+                    ? { rotate: 45, y: 8 }
+                    : i === 1
+                    ? { opacity: 0 }
+                    : { rotate: -45, y: -8 }
                   : { rotate: 0, y: 0, opacity: 1 }
               }
             />
           ))}
         </button>
       </nav>
+
+      {/* Mobile Navigation */}
       <AnimatePresence>
         {open && (
           <motion.ul
@@ -77,13 +115,23 @@ export default function Navbar() {
           >
             {links.map((l) => (
               <li key={l.href}>
-                <a href={l.href} onClick={() => setOpen(false)} className="block py-3 text-cream hover:text-gold">
+                <a
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className="block py-3 text-cream hover:text-gold"
+                >
                   {l.label}
                 </a>
               </li>
             ))}
+
             <li className="pb-5 pt-2">
-              <a href={site.dm} target="_blank" rel="noreferrer" className="btn w-full bg-gold text-ink">
+              <a
+                href={site.dm}
+                target="_blank"
+                rel="noreferrer"
+                className="btn w-full bg-gold text-ink"
+              >
                 DM to Order
               </a>
             </li>
